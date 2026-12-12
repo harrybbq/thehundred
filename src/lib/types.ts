@@ -152,6 +152,7 @@ export interface Settings {
   random_deal?: number | null;                       // PICK AT RANDOM: the deck size; the mix is never sent anywhere
   bookie_announced?: string | null;                  // when THE BOOKIE IS OPEN played (once a night, after the first game)
   practice?: boolean;                                // Test Lab room: bots, host can act as them
+  crawl?: import('./crawl').Crawl;                   // THE 12 PUBS OF CHRISTMAS: the whole pub-crawl mode lives here (src/lib/crawl.ts)
   scrooge_respin: boolean; scrooge_swap: boolean; scrooge_graffiti: boolean;
 }
 

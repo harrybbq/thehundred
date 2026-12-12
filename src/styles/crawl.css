@@ -1,0 +1,161 @@
+/* =====================================================================
+   THE 12 PUBS OF CHRISTMAS (src/crawl/*, design: the "12 Pubs of Christmas" canvas). A pub crawl run from phones:
+   pine and snow, berry and gold keys, the route as a string of fairy lights, the rule on a gift tag.
+   Same drunk-thumb rules as the phone UI: keys 64px+, text 16px+, one decision per screen. Motion is transform and
+   opacity only, and stops with prefers-reduced-motion. Every class is prefixed xc-.
+   ===================================================================== */
+.xc{
+  --pine:#0e2a24; --pine-2:#17392f; --pine-3:#1f4a3d; --rim:#2f6252; --dark:#06140f;
+  --snow:#f7f2e6; --mist:#cfe0d6; --gold:#f0c04f; --gold-d:#9a7417; --berry:#c8202f; --berry-d:#7d0f1b; --coral:#ffa29a; --tag-ink:#12261f;
+  position:relative;box-sizing:border-box;width:100%;max-width:480px;min-height:100dvh;margin:0 auto;
+  padding:calc(24px + env(safe-area-inset-top)) 16px max(18px,env(safe-area-inset-bottom));
+  display:flex;flex-direction:column;gap:10px;color:var(--snow);
+  font-family:'Figtree',system-ui,sans-serif;font-size:18px;font-weight:700;line-height:1.3;text-align:left;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.xc *{box-sizing:border-box}
+.xc::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(circle,rgba(247,242,230,.45) 1.5px,transparent 2.2px) 12px 30px/96px 118px,
+             radial-gradient(circle,rgba(247,242,230,.28) 1.2px,transparent 2px) 58px 84px/132px 154px,#0e2a24}
+.xc::after{content:'';position:fixed;left:0;right:0;top:0;height:calc(10px + env(safe-area-inset-top));z-index:2;pointer-events:none;
+  background:repeating-linear-gradient(135deg,#c8202f 0 10px,#f7f2e6 10px 20px)}
+:where(.xc) button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer}
+:where(.xc) input,:where(.xc) select{font:inherit}
+.xc-grow{flex:1}
+.xc-end{margin-top:auto;display:flex;flex-direction:column;gap:10px}
+
+/* ---------- type ---------- */
+.xc-label{font-size:16px;color:var(--gold)}
+.xc-line{font-size:17px;color:var(--mist)}
+.xc-coral{color:var(--coral)} .xc-gold{color:var(--gold)}
+.xc-d1,.xc-d2,.xc-d3,.xc-d4,.xc-pub{font-family:'Bowlby One',Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:1.02;overflow-wrap:break-word}
+.xc-d1{font-size:44px} .xc-d2{font-size:34px} .xc-d3{font-size:26px} .xc-d4{font-size:22px}
+.xc-pub{font-size:min(var(--max,48px),calc((min(100vw,480px) - 68px) / (var(--L,8) * .78)))}
+.xc-err{font-size:17px;color:var(--coral)}
+
+/* ---------- surfaces ---------- */
+.xc-card{padding:12px 14px;border-radius:14px;background:var(--pine-2);box-shadow:inset 0 0 0 2px var(--rim)}
+.xc-card.now{box-shadow:inset 0 0 0 2px var(--gold)}
+.xc-card>*+*{margin-top:6px}
+.xc-bar{display:flex;align-items:center;gap:12px;min-height:56px}
+.xc-bar .who{flex:1;min-width:0}
+.xc-bar .who .xc-d3{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xc-chip{flex:none;padding:8px 10px;border-radius:10px;font-size:16px;color:var(--mist);box-shadow:inset 0 0 0 2px var(--rim)}
+.xc-chip.host{font-family:'Bowlby One',Impact,sans-serif;font-weight:400;text-transform:uppercase;color:#1a1405;background:var(--gold);box-shadow:none}
+.xc-face{flex:none;display:grid;place-items:center;border-radius:50%;object-fit:cover;color:var(--snow);background:#2c6e74;box-shadow:0 0 0 3px var(--snow);
+  font-family:'Bowlby One',Impact,sans-serif;font-weight:400;text-transform:uppercase}
+
+/* the rule: a gift tag */
+.xc-tag{position:relative;padding:10px 14px 10px 54px;color:var(--tag-ink);background:var(--snow);clip-path:polygon(24px 0,100% 0,100% 100%,24px 100%,0 50%);transform:rotate(-1deg)}
+.xc-tag i{position:absolute;left:22px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:var(--pine);box-shadow:0 0 0 3px rgba(18,38,31,.22)}
+.xc-tag-l{font-size:16px;color:#8f1422}
+.xc-tag-t{margin-top:2px;font-size:28px;line-height:1.15;overflow-wrap:break-word}
+.xc-tag.small .xc-tag-t{font-size:22px}
+
+/* ---------- keys ---------- */
+.xc-key{width:100%;min-height:64px;padding:6px 12px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-align:center;
+  font-family:'Bowlby One',Impact,sans-serif;font-weight:400;font-size:20px;line-height:1.05;text-transform:uppercase;transition:transform .08s}
+:where(.xc) .xc-key{font-family:'Bowlby One',Impact,sans-serif;font-size:20px}
+.xc-key.md{min-height:72px;font-size:24px} .xc-key.lg{min-height:88px;font-size:27px}
+:where(.xc) .xc-key.md{font-size:24px} :where(.xc) .xc-key.lg{font-size:27px}
+.xc-key small{font-family:'Figtree',system-ui,sans-serif;font-weight:700;font-size:16px;text-transform:none}
+.xc-key:active{transform:translateY(3px)}
+.xc-key:disabled{opacity:.5;cursor:default}
+.xc-key.berry{color:#fff6ee;background:var(--berry);box-shadow:0 0 0 2px var(--dark),0 6px 0 var(--berry-d)}
+.xc-key.gold{color:#1a1405;background:var(--gold);box-shadow:0 0 0 2px var(--dark),0 6px 0 var(--gold-d)}
+.xc-key.pine{color:var(--snow);background:var(--pine-3);box-shadow:0 0 0 2px var(--dark),0 5px 0 var(--dark)}
+.xc-key.snow{color:var(--tag-ink);background:var(--snow);box-shadow:0 5px 0 var(--dark);align-items:flex-start;text-align:left;
+  font-family:'Figtree',system-ui,sans-serif;font-weight:700;font-size:20px;text-transform:none;padding:6px 16px}
+:where(.xc) .xc-key.snow{font-family:'Figtree',system-ui,sans-serif;font-size:20px}
+.xc-key.ghost{color:var(--snow);box-shadow:inset 0 0 0 2px #6f9c8b;font-family:'Figtree',system-ui,sans-serif;font-weight:700;font-size:18px;text-transform:none}
+:where(.xc) .xc-key.ghost{font-family:'Figtree',system-ui,sans-serif;font-size:18px}
+.xc-lit{min-height:88px;padding:8px 12px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-align:center;
+  color:#1a1405;background:var(--gold);box-shadow:0 0 0 2px var(--dark),0 0 22px rgba(240,192,79,.45)}
+.xc-lit b{font-family:'Bowlby One',Impact,sans-serif;font-weight:400;font-size:22px;line-height:1.05;text-transform:uppercase}
+.xc-lit span{font-size:16px}
+.xc-row{display:flex;gap:10px}
+.xc-row>*{flex:1;min-width:0}
+.xc-row .xc-key{font-size:17px;padding:6px 4px}
+:where(.xc) .xc-row .xc-key{font-size:17px}
+
+/* ---------- fairy lights: one bulb per pub ---------- */
+.xc-lights{display:flex;padding-top:5px;border-top:2px solid #3d7462}
+.xc-lights i{flex:1;display:grid;place-items:center}
+.xc-lights i::before{content:'';width:16px;height:22px;border-radius:50% 50% 50% 50%/42% 42% 58% 58%;background:#2a5648}
+.xc-lights i.done::before{background:var(--gold);box-shadow:0 0 10px rgba(240,192,79,.75)}
+.xc-lights i.miss::before{background:#4a1118;box-shadow:inset 0 0 0 2px #ff6b6b}
+.xc-lights i.now::before{background:var(--snow);box-shadow:0 0 0 3px var(--berry),0 0 14px rgba(247,242,230,.9)}
+.xc-lights i.wait::before{background:transparent;box-shadow:inset 0 0 0 2px var(--snow)}
+.xc-legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:16px;color:var(--mist)}
+.xc-legend span{display:flex;align-items:center;gap:6px}
+.xc-legend i{width:14px;height:18px;border-radius:50% 50% 50% 50%/42% 42% 58% 58%}
+.xc-legend i.done{background:var(--gold)} .xc-legend i.miss{background:#4a1118;box-shadow:inset 0 0 0 2px #ff6b6b} .xc-legend i.wait{box-shadow:inset 0 0 0 2px var(--snow)}
+
+/* ---------- the tally ---------- */
+.xc-tally{padding:8px 10px}
+.xc-tally>*+*{margin-top:0}
+.xc-trow{display:grid;grid-template-columns:76px minmax(0,1fr);align-items:center;gap:6px;min-height:34px}
+.xc-trow .nm{font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xc-trow.me .nm{color:var(--gold)}
+.xc-trow .xc-lights{border-top:0;padding-top:0}
+.xc-trow .xc-lights i::before{width:13px;height:19px}
+
+/* ---------- lists and pickers ---------- */
+.xc-grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.xc-pick{min-height:64px;padding:0 10px;border-radius:12px;display:flex;align-items:center;gap:10px;text-align:left;background:var(--pine-2);box-shadow:inset 0 0 0 2px var(--rim)}
+.xc-pick .nm{min-width:0;font-size:18px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.xc-pick small{display:block;font-size:16px;color:var(--mist)}
+.xc-pick.on{background:var(--berry-d);box-shadow:0 0 0 3px #ff6b6b}
+.xc-pick.ok{box-shadow:inset 0 0 0 2px var(--gold)}
+.xc-people{display:flex;flex-wrap:wrap;gap:6px}
+.xc-people span{padding:6px 10px;border-radius:999px;font-size:16px;background:var(--pine-3)}
+.xc-people span.in{box-shadow:inset 0 0 0 2px var(--gold)}
+.xc-prow{display:flex;align-items:center;gap:10px;min-height:64px}
+.xc-prow .tx{flex:1;min-width:0}
+.xc-prow .tx div{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.xc-prow .tx small{display:block;font-size:16px;color:var(--mist)}
+.xc-prow .xc-key{width:auto;flex:none;padding:6px 14px}
+.xc-stop{width:100%;min-height:64px;padding:8px 12px;border-radius:12px;display:flex;align-items:center;gap:12px;text-align:left;background:var(--pine-2);box-shadow:inset 0 0 0 2px var(--rim)}
+.xc-stop.now{box-shadow:inset 0 0 0 2px var(--gold)}
+.xc-stop b{flex:none;width:30px;font-family:'Bowlby One',Impact,sans-serif;font-weight:400;font-size:20px;color:var(--gold)}
+.xc-stop .tx{flex:1;min-width:0;font-size:18px}
+.xc-stop .tx small{display:block;font-size:16px;color:var(--mist)}
+.xc-input{width:100%;height:64px;padding:0 14px;border:0;border-radius:10px;font-size:19px;font-weight:700;color:var(--snow);background:var(--pine);box-shadow:inset 0 0 0 2px #6f9c8b}
+.xc-input:focus{outline:3px solid var(--gold);outline-offset:2px}
+.xc :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.xc-qr{align-self:center;width:min(60vw,240px);border-radius:12px;border:8px solid var(--snow)}
+.xc-code{font-family:'Bowlby One',Impact,sans-serif;font-weight:400;font-size:60px;line-height:1;letter-spacing:.08em;text-align:center}
+
+/* ---------- the wheel ---------- */
+.xc-wheel{position:relative;align-self:center;width:min(66vw,260px);aspect-ratio:260/274}
+.xc-wheel svg:first-child{position:absolute;left:0;top:5.1%;width:100%;height:auto;aspect-ratio:1}
+.xc-wheel svg.spin{transition:transform 5s cubic-bezier(.12,.62,.1,1)}
+.xc-wheel .ptr{position:absolute;left:50%;top:0;width:15.4%;margin-left:-7.7%}
+@media (prefers-reduced-motion:reduce){.xc-wheel svg.spin{transition:none}.xc-key{transition:none}}
+
+/* ---------- the host bar over "my phone" ---------- */
+.xc-hostbar{position:fixed;left:0;right:0;bottom:0;z-index:50;padding:8px 16px max(8px,env(safe-area-inset-bottom));background:#06140f;box-shadow:0 -2px 0 #2f6252}
+.xc-hostbar .xc-key{max-width:448px;margin:0 auto;min-height:64px;font-family:'Bowlby One',Impact,sans-serif;font-size:18px;color:#1a1405;background:#f0c04f;border:0;border-radius:14px;text-transform:uppercase;cursor:pointer}
+.xc-under-bar{padding-bottom:84px}
+.xc-hide{display:none}
+
+/* ---------- the join screens of a 12 Pubs room: the phone kit in Christmas colours ---------- */
+.xc-skin .pu-app{--ink:#0e2a24;--well:#0b211c;--bone:#f7f2e6;--bone-2:#cfe0d6;--bone-3:#a9c4b8;--sodium:#c8202f;--sodium-2:#f0c04f;--sodium-ink:#fff6ee;--red:#ff6b6b;--red-2:#ffa29a;
+  font-family:'Figtree',system-ui,sans-serif}
+.xc-skin .pu-app::before{background:radial-gradient(circle,rgba(247,242,230,.45) 1.5px,transparent 2.2px) 12px 30px/96px 118px,
+  radial-gradient(circle,rgba(247,242,230,.28) 1.2px,transparent 2px) 58px 84px/132px 154px,#0e2a24}
+
+/* ---------- the main menu card ---------- */
+.xc-promo{position:relative;width:100%;max-width:448px;margin-top:8px;padding:26px 16px 18px;border-radius:16px;overflow:hidden;text-align:left;color:#f7f2e6;
+  font-family:'Figtree',system-ui,sans-serif;font-size:17px;font-weight:700;line-height:1.35;
+  background:radial-gradient(circle,rgba(247,242,230,.45) 1.5px,transparent 2.2px) 12px 30px/96px 118px,
+             radial-gradient(circle,rgba(247,242,230,.28) 1.2px,transparent 2px) 58px 84px/132px 154px,#0e2a24;box-shadow:0 0 0 2px #2f6252}
+.xc-promo::before{content:'';position:absolute;left:0;right:0;top:0;height:10px;background:repeating-linear-gradient(135deg,#c8202f 0 10px,#f7f2e6 10px 20px)}
+.xc-promo .l{font-size:16px;color:#f0c04f}
+.xc-promo .t{margin-top:6px;font-family:'Bowlby One',Impact,sans-serif;font-weight:400;font-size:28px;line-height:1.05;text-transform:uppercase}
+.xc-promo p{margin:10px 0 0;font:inherit;color:#cfe0d6}
+.xc-promo a{margin-top:14px;min-height:72px;border-radius:14px;display:grid;place-items:center;text-decoration:none;
+  font-family:'Bowlby One',Impact,sans-serif;font-weight:400;font-size:24px;text-transform:uppercase;color:#fff6ee;background:#c8202f;box-shadow:0 0 0 2px #06140f,0 6px 0 #7d0f1b}
+.xc-skin .pu-app .pu-key:not(.steel):not(.red):not(.ghost):not(:disabled){color:#fff6ee !important;background:#c8202f !important;box-shadow:0 0 0 2px #06140f,0 6px 0 #7d0f1b}
+.xc-skin .pu-app .pu-key.ghost{box-shadow:inset 0 0 0 2px #6f9c8b}
+/* MY PHONE on the host's remote: leave room for the bar at the bottom without making the page scroll */
+.xc-under-bar .xc,.xc-under-bar .pu-app{min-height:calc(100dvh - 84px)}

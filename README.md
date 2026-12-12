@@ -15,6 +15,7 @@ The group has to hit **100 beers** before **01:00**. Some of them are lying.
 | **TV / host screen** (log in) | https://gammonbeastshundred.netlify.app/tv |
 | **Phones** (the QR code on the TV points here) | https://gammonbeastshundred.netlify.app/join/ROOMCODE |
 | Printable role cards | https://gammonbeastshundred.netlify.app/cards/ROOMCODE |
+| **The 12 Pubs of Christmas** (host remote, log in) | https://gammonbeastshundred.netlify.app/pubs |
 
 Netlify builds automatically from the `claude/party-dashboard-app-hizebt` branch. The backend is the Supabase project **TheHundred** (`cjtimfbwxbyvvcsmdxyg`).
 
@@ -245,6 +246,43 @@ On the TV's main menu (the room list), tap **🧪 TEST LAB**. It's only there, n
 
 ---
 
+## The 12 Pubs of Christmas (a pub crawl, no TV)
+
+A separate mode for a 12-pub crawl (first run: the Glasgow subcrawl, 12 Dec 2026). **No TV, no secret roles, no Trial,
+no powers, no levels and no winner.** One phone hosts, everyone else joins as usual, and everything the crew shares
+shows on every phone. It has its own Christmas look (pine and snow, the route as a string of 12 fairy lights).
+
+1. **Host:** main menu → **HOST THE 12 PUBS** (`/pubs`), log in with the host account, **START A NEW CRAWL**. The
+   lobby shows the room code and a QR code. **MY PHONE** (top right) shows the host's own player screen in the same
+   page: join there too. Keep this page open: it runs the crawl.
+2. **Everyone else:** scan the QR code (or JOIN A GAME and type the code), name and selfie. No card to hand out: the
+   host's remote deals every phone a plain card by itself.
+3. **START THE CRAWL** deals the 12 pubs out at random: everyone gets one before anyone gets a second (more than 12
+   players: some get none). Every phone shows whose pub each one is.
+4. **On the way to a pub**, its owner's phone asks for the rule: three suggestions or their own (60 characters). It
+   stays hidden until arrival. No rule by then: the app picks one. The host can change any pub's owner or rule in
+   **RULES**.
+5. **WE'VE ARRIVED** shows the pub, whose it is and the rule on every phone, and every phone blasts about 20 seconds
+   of music (see below).
+6. Everyone taps **I'VE HAD MY DRINK** once: it lights that pub's bulb on their string. One drink per pub.
+7. **LAST ORDERS** lists everyone whose bulb is still dark. They missed their drink, so they go to the wheel (the
+   host can let someone off, for a dead phone). Breaking a pub's rule has no penalty in the app.
+8. **The wheel** runs by itself: each one is called in turn, spins on their own phone (the host can spin for them or
+   let them off), and every phone shows the wheel and where it lands. The host taps **DONE** after each.
+9. **ON TO …** moves to the next pub and asks its owner for their rule. After the 12th: **THAT'S ALL 12**, with who
+   lit every bulb. **THE TALLY** (any time, any phone) shows everyone's string side by side.
+
+**The music.** A page can't set the phone's volume, and a browser only plays sound after the page has been tapped
+once. The app plays `public/audio/pubs-theme.mp3` if that file exists, and a built-in Jingle Bells (public domain,
+WebAudio) if not. Add your own track at that path to change it; the app ships no recording.
+
+**How it's built (no server change).** The whole mode lives in `room.settings.crawl` (`src/lib/crawl.ts`), written
+only by the host's remote (`src/crawl/PubsHost.tsx`); phones render it in `src/crawl/CrawlPhone.tsx`. A drink is an
+ordinary logged beer, and a pub's bulb is "a beer logged since WE'VE ARRIVED". The remote deals each phone a spare
+Drinker code through `settings.crawl.codes` (the server only counts beers from a phone with a card). An owner's rule
+travels as an evidence caption (`R<stop>|rule`, on a 1×1 photo), because evidence only reaches the host. Missed
+drinks use the normal queue and wheel. `npm run test:pubs` plays all 12 pubs with a host and three phones.
+
 ## Security
 
 **Do these in the Supabase dashboard before the night:**
@@ -299,6 +337,7 @@ npm run dev:mock             # terminal 2 → http://localhost:5173/tv (any emai
 
 npm run test:logic           # full game rules + secrecy checks against the SQL
 npm run test:e2e             # 1 TV + 12 phones: a whole night in Playwright (needs the two servers above)
+npm run test:pubs            # The 12 Pubs of Christmas: a host remote + 3 phones, all 12 pubs (needs the two servers, MOCK_ALLOW_SQL=1)
                              # E2E_FONTS=1 fetches Google Fonts via curl for realistic screenshots
 ```
 

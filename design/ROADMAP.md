@@ -5,6 +5,16 @@ When the user says **"Roadmap"**, this is the list they mean. Party is 2026-10-1
 836ed73 (TAKE IT FOR THEM, new Shuriken / curse pass on the board / NOW PLAYING marquee / SETUP, TV scaling 720p-4K with
 a TV EDGE MARGIN setting) and 869c6a1 (logic fixes, Plank reveal, security, spare codes, name-clip summons) — DONE. Re-verify against the code before presenting.
 
+**THE 12 PUBS OF CHRISTMAS (12 Dec 2026, the Glasgow subcrawl)**
+- BUILT (12 Dec): a pub-crawl mode run from phones, no TV (README "The 12 Pubs of Christmas"; mockups:
+  https://claude.ai/artifact/ALDMSxPxiWRJ99VKzbw7BH). The user's calls, in order: a per-pub drink tally instead of a
+  beer target; no communal TV; a Christmas design of its own; one option on the main menu for the host; each pub
+  belongs to a player who sets its rule; no roles in this mode; the wheel only for a missed drink; arrival music (they
+  asked for the Elf theme: the app ships none, plays public/audio/pubs-theme.mp3 if they add it, else Jingle Bells).
+- No server change: everything is in room.settings.crawl (src/lib/crawl.ts). Front end: src/crawl/*, src/styles/crawl.css.
+- Not built: undo on the remote, editing the wheel's punishments from the remote (it uses the room's default wheel),
+  a penalty for breaking a pub's rule (the user chose none), other routes (ROUTE in src/lib/crawl.ts is the 12 stops).
+
 **After party night 1 (24 Oct)**
 - Beer pong with 10: a 3 v 3, then a 2 v 2 that had to be picked by hand. Fix: GAMES → WHO PLAYS → EVERYONE, MATCH
   AFTER MATCH (src/tv/Matchups.tsx drawAll; sides stored in pairs, one pair per match). SQL: _curse_targets only offers

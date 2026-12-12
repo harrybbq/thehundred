@@ -7,10 +7,14 @@ import { useRoom, useTicker } from '../lib/useRoom';
 import { compressImage } from '../lib/util';
 import { floatEmoji } from '../fx/effects';
 import { PhoneHome } from './PhoneHome';
+import { CrawlPhone } from '../crawl/CrawlPhone';
+import { crawlOf } from '../lib/crawl';
 import { Icon, Key } from './kit';
 
 const backend = getBackend('player');
 const ROOM_KEY = 'thehundred-room';
+// A 12 Pubs join link (…/join/CODE?pubs): the join screens wear Christmas colours before the phone is in the room.
+const PUBS_LINK = new URLSearchParams(location.search).has('pubs');
 
 export function PhoneApp({ initialCode }: { initialCode: string | null }) {
   const [ready, setReady] = useState(false);
@@ -89,10 +93,14 @@ function PhoneRoom({ code, onLeave }: { code: string; onLeave: () => void }) {
       <div className="pu-keys"><Key lg className="pu-long" onClick={onLeave}>TYPE THE CODE AGAIN</Key></div>
     </div>
   );
+  const crawl = crawlOf(state);                       // a 12 Pubs room: its own screens, in Christmas colours
+  const inPubs = location.pathname.toLowerCase().startsWith('/pubs');   // MY PHONE on the host's remote
   if (!state.me.joined) {
-    if (state.me.rejoin) return <RejoinWait code={code} r={state.me.rejoin} onDone={room.refresh} />;
-    return <JoinForm code={code} onJoined={room.refresh} onLeave={onLeave} />;
+    const form = state.me.rejoin ? <RejoinWait code={code} r={state.me.rejoin} onDone={room.refresh} />
+      : <JoinForm code={code} onJoined={room.refresh} onLeave={onLeave} pubs={PUBS_LINK || inPubs} />;
+    return PUBS_LINK || inPubs ? <div className="xc-skin">{form}</div> : form;
   }
+  if (crawl) return <CrawlPhone backend={backend} state={state} room={room} crawl={crawl} />;
   return <PhoneHome backend={backend} state={state} room={room} />;
 }
 
@@ -144,7 +152,7 @@ function RejoinWait({ code, r, onDone }: { code: string; r: { name: string; self
   );
 }
 
-function JoinForm({ code, onJoined, onLeave }: { code: string; onJoined: () => void; onLeave: () => void }) {
+function JoinForm({ code, onJoined, onLeave, pubs }: { code: string; onJoined: () => void; onLeave: () => void; pubs?: boolean }) {
   const [name, setName] = useState(() => { try { return localStorage.getItem('thehundred-name') ?? ''; } catch { return ''; } });
   const [photo, setPhoto] = useState<Blob | null>(null);
   const [preview, setPreview] = useState<string | null>(null);
@@ -183,7 +191,7 @@ function JoinForm({ code, onJoined, onLeave }: { code: string; onJoined: () => v
         <div className="pu-step"><i className="on" /><i className="on" /><i /></div><span className="pu-grow" /><span className="pu-label">STEP 2 OF 3</span>
       </div>
       <div className="pu-h1">Who are you?</div>
-      <div className="pu-small">Your photo and name go up on the TV. Room <b style={{ color: 'var(--bone)' }}>{code}</b>.</div>
+      <div className="pu-small">{pubs ? "Your photo and name show on everyone's phone." : 'Your photo and name go up on the TV.'} Room <b style={{ color: 'var(--bone)' }}>{code}</b>.</div>
       <label className="pu-polar">
         {preview ? <img src={preview} alt="Your selfie" /> : <span className="ph"><Icon n="camera" /></span>}
         <span className="cap">{name.trim() || (preview ? 'you' : 'Tap for a selfie')}</span>

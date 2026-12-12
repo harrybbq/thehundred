@@ -15,6 +15,15 @@ The backlog is design/ROADMAP.md ("Roadmap" means that file).
   - **Then verify:** `md5(prosrc)` per function matches the repo, and the `_` functions are not executable by anon/authenticated.
   - **Status:** live is synced to commit 57db23b (11 Oct): 56 functions, aggregate 590f1dd4…, `_` functions closed. **Behind since 24 Oct:** `_curse_targets` plus the APP GAMES (The Herd, Odd One Out, Tag Team Chess and the chess engine: 3 new `games` columns, 65 new functions, `_exec` and `_state` patched in place). One paste does it all: supabase/sync/20261024/2_app_games.sql (not applied: this session's Supabase connector couldn't see the project; regenerate it with the scratch script if the SQL changes). After it: 121 functions, aggregate 9c49c1a1…, `_` functions closed. Until then the TV offers no app games (it only shows the kinds the server lists in `app_games`). Statements holding DELETE hang in the MCP (it waits for a confirmation): give those to the user to paste in the SQL editor, ASCII-only.
 
+## The 12 Pubs of Christmas (`/pubs`, built 12 Dec 2026)
+- A separate pub-crawl mode: **no TV, no roles, no Trial, no winner**. The host runs it from a phone; README has the flow.
+- It needs no server change: the mode lives in `room.settings.crawl` (src/lib/crawl.ts), and only the host's remote
+  (src/crawl/PubsHost.tsx) writes it. Phones: src/crawl/CrawlPhone.tsx. Its own Christmas look: src/styles/crawl.css (`xc-`).
+- The user's rules for it: a drink tally per pub (one bulb each), each pub owned by a player who sets its rule, the
+  wheel only for a missed drink, no penalty in the app for breaking a rule. Test: `npm run test:pubs`.
+- The tally showing who drank at which pub, and the wheel for a missed drink, are the user's explicit calls for this
+  mode (12 Dec). Keep it to the lights: no per-player totals, rankings or "lit all 12" honours.
+
 ## Hard game rules (never break)
 - Secret roles and secret info never reach the TV or the public realtime channel. Every ability is validated server-side.
 - Walk the Plank and Dodge fairness: nobody's stop, position or result appears before the reveal.

@@ -13,7 +13,8 @@
     "test:logic": "node tests/logic.test.mjs",
     "test:chess": "node tests/chess.test.mjs",
     "test:odd": "node tests/odd.test.mjs",
-    "test:e2e": "node tests/e2e.mjs"
+    "test:e2e": "node tests/e2e.mjs",
+    "test:pubs": "node tests/pubs.e2e.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.117.2",
